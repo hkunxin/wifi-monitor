@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView android:id="@+id/tvStatus"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="准备中..." android:textColor="@color/primary"
+            android:textSize="14sp" android:paddingBottom="8dp" />
+
+        <TextView android:id="@+id/tvRouter"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="--" android:textColor="@color/text" android:textSize="24sp"
+            android:textStyle="bold" android:paddingBottom="4dp" />
+
+        <TextView android:id="@+id/tvSsid"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="--" android:textColor="@color/text_dim" android:textSize="16sp" />
+
+        <TextView android:id="@+id/tvBssid"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="--" android:textColor="#777777" android:textSize="13sp"
+            android:paddingBottom="12dp" />
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:paddingBottom="8dp">
+            <TextView android:id="@+id/tvRssi" android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content" android:text="-- dBm" android:textColor="@color/text" android:textSize="18sp" />
+            <TextView android:id="@+id/tvFreq" android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content" android:text="-- MHz" android:textColor="@color/text" android:textSize="18sp" />
+            <TextView android:id="@+id/tvSpeed" android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content" android:text="-- Mbps" android:textColor="@color/text" android:textSize="18sp" />
+        </LinearLayout>
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="信号强度曲线（最近 5 分钟，橙色竖线=路由切换）" android:textColor="@color/text_dim" android:textSize="13sp"
+            android:paddingBottom="4dp" />
+
+        <com.hkunxin.wifimonitor.SignalChartView
+            android:id="@+id/chart"
+            android:layout_width="match_parent" android:layout_height="200dp"
+            android:background="@color/card" />
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:paddingTop="16dp" android:paddingBottom="4dp">
+            <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:text="路由切换时间线" android:textColor="@color/text_dim" android:textSize="14sp" />
+            <TextView android:id="@+id/tvRoamCount" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="切换次数: 0" android:textColor="@color/primary" android:textSize="14sp" />
+        </LinearLayout>
+
+        <ListView android:id="@+id/lvTimeline"
+            android:layout_width="match_parent" android:layout_height="320dp"
+            android:divider="#333333" android:dividerHeight="1dp"
+            android:background="@color/card" />
+    </LinearLayout>
+</ScrollView>
