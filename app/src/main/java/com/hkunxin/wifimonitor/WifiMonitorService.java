@@ -47,7 +47,11 @@ public class WifiMonitorService extends Service {
         wifiManager = (WifiManager) getApplicationContext().getSystemService(WIFI_SERVICE);
         handler = new Handler(Looper.getMainLooper());
         createChannel();
-        startForeground(1, buildNotification());
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            startForeground(1, buildNotification(), android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE);
+        } else {
+            startForeground(1, buildNotification());
+        }
         startSampling();
         Log.i(TAG, "service started");
     }
