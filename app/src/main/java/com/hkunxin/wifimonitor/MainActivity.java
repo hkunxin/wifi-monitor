@@ -101,7 +101,11 @@ public class MainActivity extends Activity {
         Intent i = new Intent(this, WifiMonitorService.class);
         if (Build.VERSION.SDK_INT >= 26) startForegroundService(i); else startService(i);
         bindService(i, conn, BIND_AUTO_CREATE);
-        registerReceiver(receiver, new IntentFilter(WifiMonitorService.ACTION_UPDATE));
+        if (Build.VERSION.SDK_INT >= 33) {
+            registerReceiver(receiver, new IntentFilter(WifiMonitorService.ACTION_UPDATE), Context.RECEIVER_NOT_EXPORTED);
+        } else {
+            registerReceiver(receiver, new IntentFilter(WifiMonitorService.ACTION_UPDATE));
+        }
         tvStatus.setText("● 实时监控中 · 每秒采样");
     }
 
