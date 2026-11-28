@@ -47,7 +47,11 @@ public class WifiMonitorService extends Service {
         wifiManager = (WifiManager) getApplicationContext().getSystemService(WIFI_SERVICE);
         handler = new Handler(Looper.getMainLooper());
         createChannel();
-        startForeground(1, buildNotification());
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            startForeground(1, buildNotification(), android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE);
+        } else {
+            startForeground(1, buildNotification());
+        }
         startSampling();
         Log.i(TAG, "service started");
     }
@@ -71,7 +75,7 @@ public class WifiMonitorService extends Service {
         }
         return b.setContentTitle("WiFi 监控运行中")
                 .setContentText("实时监控信号与路由切换")
-                .setSmallIcon(android.R.drawable.stat_sys_wifi_signal_4)
+                .setSmallIcon(android.R.drawable.ic_menu_compass)
                 .setContentIntent(pi)
                 .setOngoing(true)
                 .build();
